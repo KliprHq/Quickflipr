@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickFlipr by Klipr — Live Multi-Marketplace Deal Radar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--qf-bg, #ffffff);
+      background-image: var(--qf-pattern, none);
+      background-size: var(--qf-pattern-size, auto);
+      color: #0f172a;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom slider styling for clean light aesthetic */
+    input[type="range"].sim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #dbeafe;
+      outline: none;
+    }
+
+    input[type="range"].sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].sim-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 text-slate-900 font-extrabold text-xl tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="flex items-baseline gap-1.5 whitespace-nowrap">
+          <span>QuickFlipr</span>
+          <span class="text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">by Klipr</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#live-feed" class="hover:text-blue-600 transition-colors whitespace-nowrap">Live Feed</a>
+        <a href="#workflow" class="hover:text-blue-600 transition-colors whitespace-nowrap">Workflow</a>
+        <a href="#pricing" class="hover:text-blue-600 transition-colors whitespace-nowrap">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="synced-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+          0 Dupes • URL-Hash Dedupe
+        </span>
+        <button
+          type="button"
+          onclick="openBgModal()"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors whitespace-nowrap"
+        >
+          BG Style
+        </button>
+        <button
+          type="button"
+          onclick="openMarginModal(dealsData[0])"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors whitespace-nowrap"
+        >
+          Margin Calc
+        </button>
+        <a
+          href="#pricing"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm whitespace-nowrap"
+        >
+          Start Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Instant Profit Simulator -->
+  <section class="pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-slate-100 bg-gradient-to-b from-blue-50/50 via-white/75 to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Hero Copy -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-5">
+          <span>QuickFlipr by Klipr</span>
+          <span class="text-blue-300">•</span>
+          <span>Live Multi-Marketplace Deal Radar</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          Catch underpriced flips across marketplaces in real time
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl">
+          QuickFlipr—built by Klipr—scans newly listed items across eBay, Facebook Marketplace, and OfferUp, calculating instant net profit after fees and shipping, deduplicating URLs, and syncing straight to your Google Sheet.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#live-feed"
+            class="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm"
+          >
+            Browse Live Deal Feed
+          </a>
+          <button
+            type="button"
+            onclick="openMarginModal(dealsData[0])"
+            class="px-5 py-3 rounded-xl text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 transition-colors"
+          >
+            Test Margin Calculator
+          </button>
+        </div>
+
+        <!-- 3 Stat Cards -->
+        <div class="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <div class="text-2xl font-extrabold text-slate-900">3 Markets</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">eBay, FB &amp; OfferUp</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <div class="text-2xl font-extrabold text-blue-600">+34.8%</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Avg. Net Flip ROI</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <div class="text-2xl font-extrabold text-slate-900">0 Dupes</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">URL-Hash Dedupe</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Instant Profit Simulator Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-lg p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Instant Profit Simulator</h2>
+              <p class="text-xs text-slate-500">Slide buy price to test net flip profit</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              13.25% Fee Auto-Math
+            </span>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
+                Cameras &amp; Photo • eBay BIN
+              </div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Sony Cyber-shot DSC-RX100</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500">Est. Sold Comp</div>
+              <div class="text-sm font-extrabold text-slate-900">$265.00</div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-sm mb-2">
+              <label for="sim-buy-slider" class="font-semibold text-slate-700">Simulated Listing Buy Price</label>
+              <span id="sim-buy-display" class="text-base font-extrabold text-blue-600">$145.00</span>
+            </div>
+            <input
+              id="sim-buy-slider"
+              type="range"
+              min="70"
+              max="225"
+              step="5"
+              value="145"
+              class="sim-slider"
+            />
+            <div class="mt-2.5 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="setSimBuy(90)"
+                class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors"
+              >
+                $90 (Steal)
+              </button>
+              <button
+                type="button"
+                onclick="setSimBuy(150)"
+                class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors"
+              >
+                $150 (Target)
+              </button>
+              <button
+                type="button"
+                onclick="setSimBuy(210)"
+                class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors"
+              >
+                $210 (Thin)
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-2 text-sm border-t border-slate-100 pt-4">
+            <div class="flex justify-between text-slate-600">
+              <span>Est. Fees (13.25%)</span>
+              <span id="sim-fees" class="font-semibold text-rose-600">-$35.11</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Inbound Ship</span>
+              <span class="font-semibold text-slate-800">-$9.50</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-2 border-t border-slate-100">
+              <span class="font-bold text-slate-900">Net Profit</span>
+              <div class="text-right">
+                <span id="sim-net" class="text-xl font-extrabold text-emerald-600">+$75.39</span>
+                <span id="sim-roi" class="block text-xs font-semibold text-blue-600">- ROI: 48.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <span id="sim-sheet-status" class="text-xs font-medium text-slate-500">Ready for Sheet row</span>
+            <button
+              type="button"
+              onclick="pushSimulatedRow()"
+              class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors shrink-0"
+            >
+              Push to Sheet
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Category Live Feed -->
+  <section id="live-feed" class="py-16 sm:py-20 border-b border-slate-100 fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">
+            Multi-Category Live Feed
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Fresh Underpriced Listings
+          </h2>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
+            Filter across high-velocity resale categories or marketplaces. Click Inspect Margin on any listing to adjust fees, shipping, and buy price in real time.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="marketplace-select" class="text-xs font-semibold text-slate-600">Marketplace:</label>
+          <select
+            id="marketplace-select"
+            onchange="applyFilters()"
+            class="px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-slate-300 text-slate-800 focus:outline-none focus:border-blue-600"
+          >
+            <option value="ALL">All Marketplaces (3)</option>
+            <option value="eBay">eBay Buy It Now</option>
+            <option value="Facebook Marketplace">Facebook Marketplace</option>
+            <option value="OfferUp">OfferUp Local &amp; Ship</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-7">
+        <button
+          type="button"
+          data-category="ALL"
+          onclick="selectCategory('ALL')"
+          class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition-colors"
+        >
+          All Deals
+        </button>
+        <button
+          type="button"
+          data-category="Cameras & Photo"
+          onclick="selectCategory('Cameras & Photo')"
+          class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-colors"
+        >
+          Cameras &amp; Photo
+        </button>
+        <button
+          type="button"
+          data-category="Tools & Hardware"
+          onclick="selectCategory('Tools & Hardware')"
+          class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-colors"
+        >
+          Tools &amp; Hardware
+        </button>
+        <button
+          type="button"
+          data-category="Phones & Tech"
+          onclick="selectCategory('Phones & Tech')"
+          class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-colors"
+        >
+          Phones &amp; Tech
+        </button>
+        <button
+          type="button"
+          data-category="Video Games & Consoles"
+          onclick="selectCategory('Video Games & Consoles')"
+          class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-colors"
+        >
+          Video Games &amp; Consoles
+        </button>
+      </div>
+
+      <!-- Deal Cards Grid -->
+      <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Zero-Waste Resale Pipeline -->
+  <section id="workflow" class="py-16 sm:py-20 border-b border-slate-100 bg-slate-50/75 fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">
+          Zero-Waste Resale Pipeline
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          From newly listed deal to clean Google Sheet row
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">
+          Built for solo resellers and sourcing teams who want instant profit clarity without bloated dashboards or duplicate rows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-2">Step 01</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Multi-Marketplace Monitoring</h3>
+          <p class="text-sm text-slate-600">
+            Aggregate newly listed Buy It Now items across eBay, Facebook Marketplace, and OfferUp filtered by your target categories, condition, and max buy thresholds.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-2">Step 02</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Instant Net Profit &amp; Fee Math</h3>
+          <p class="text-sm text-slate-600">
+            Every candidate listing is benchmarked against recent sold comps with marketplace selling fees (13.25% default) and inbound shipping automatically deducted.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-2">Step 03</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">One-Click Google Sheets Sync</h3>
+          <p class="text-sm text-slate-600">
+            Unique listings pass through URL deduplication and POST straight to your Apps Script webhook—keeping your sourcing spreadsheet clean and ready to buy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Plans -->
+  <section id="pricing" class="py-16 sm:py-20 border-b border-slate-100 fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">
+            Transparent Plans
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Start free, scale when your flips pay for it
+          </h2>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+            Every plan includes URL deduplication, net margin math, and direct Google Sheets webhook support.
+          </p>
+        </div>
+
+        <!-- Monthly / Annual Billing Toggle -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto">
+          <button
+            id="btn-monthly"
+            type="button"
+            onclick="setBillingCycle('monthly')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all"
+          >
+            Monthly
+          </button>
+          <button
+            id="btn-annual"
+            type="button"
+            onclick="setBillingCycle('annual')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all"
+          >
+            Annual Save 20%
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Starter -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900">Starter</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Hobbyist</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Ideal for local sourcing and manual deal logging.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-slate-900">$0</span>
+              <span class="text-sm text-slate-500">/ forever</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+              <li>✓ Up to 3 active category feeds</li>
+              <li>✓ Google Sheets webhook sync</li>
+              <li>✓ Automatic URL deduplication</li>
+              <li>✓ Interactive Margin Calculator</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openFlippyWithPrompt('How do I set up the Starter plan and Google Sheets webhook?')"
+            class="mt-7 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
+          >
+            Get Started Free
+          </button>
+        </div>
+
+        <!-- Pro Flipper -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white border-2 border-blue-600 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900">Pro Flipper</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                Most Popular
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Full-Time • Fast multi-marketplace radar with instant profit alerts.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span id="pro-price" class="text-4xl font-extrabold text-slate-900">$19</span>
+              <span id="pro-period" class="text-sm text-slate-500">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+              <li>✓ Unlimited categories across eBay, FB &amp; OfferUp</li>
+              <li>✓ Real-time Discord, SMS &amp; Email deal alerts</li>
+              <li>✓ Automated sold-comp &amp; net ROI scoring</li>
+              <li>✓ Priority Flippy AI sourcing assistant</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openFlippyWithPrompt('Tell me more about starting a 7-Day Pro Flipper trial.')"
+            class="mt-7 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+          >
+            Start 7-Day Pro Trial
+          </button>
+        </div>
+
+        <!-- Scale -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900">Scale</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Teams</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">High-frequency pipelines and multi-sheet routing.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span id="scale-price" class="text-4xl font-extrabold text-slate-900">$49</span>
+              <span id="scale-period" class="text-sm text-slate-500">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+              <li>✓ Sub-minute polling &amp; custom JSON webhooks</li>
+              <li>✓ Multi-seat team workspaces (up to 5 buyers)</li>
+              <li>✓ Custom fee &amp; tax profile rules per category</li>
+              <li>✓ Dedicated onboarding &amp; webhook support</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openFlippyWithPrompt('Connect me with setup help for the Scale team plan and custom webhooks.')"
+            class="mt-7 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
+          >
+            Talk to Setup Team
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white/90 backdrop-blur border-t border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div>
+        <span class="font-extrabold text-slate-900">QuickFlipr</span>
+        <span class="text-xs font-semibold text-blue-600 ml-1">by Klipr</span>
+        <span class="mx-2 text-slate-300">•</span>
+        <span>Multi-Marketplace Resale Intelligence</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="#live-feed" class="hover:text-blue-600 transition-colors">Live Feed</a>
+        <a href="#workflow" class="hover:text-blue-600 transition-colors">Workflow</a>
+        <a href="#pricing" class="hover:text-blue-600 transition-colors">Pricing</a>
+        <button
+          type="button"
+          onclick="openBgModal()"
+          class="hover:text-blue-600 transition-colors"
+        >
+          Customize BG
+        </button>
+        <button
+          type="button"
+          onclick="toggleFlippy(true)"
+          class="font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+        >
+          Ask Flippy AI
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Background Customizer Modal -->
+  <div
+    id="bg-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+  >
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">QuickFlipr by Klipr</div>
+          <h3 class="text-base font-bold text-slate-900 mt-0.5">Customize Page Background</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBgModal()"
+          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center"
+          aria-label="Close background modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm">
+        <div>
+          <div class="text-xs font-semibold text-slate-600 mb-2">Light Presets</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="applyBgPreset('#ffffff', 'none')"
+              class="p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 text-left text-xs font-semibold text-slate-800 flex items-center gap-2"
+            >
+              <span class="w-4 h-4 rounded-full bg-white border border-slate-300 shrink-0"></span>
+              <span>Clean White</span>
+            </button>
+            <button
+              type="button"
+              onclick="applyBgPreset('#f0f9ff', 'none')"
+              class="p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 text-left text-xs font-semibold text-slate-800 flex items-center gap-2"
+            >
+              <span class="w-4 h-4 rounded-full bg-sky-100 border border-sky-300 shrink-0"></span>
+              <span>Sky Tint</span>
+            </button>
+            <button
+              type="button"
+              onclick="applyBgPreset('#fafaf9', 'none')"
+              class="p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 text-left text-xs font-semibold text-slate-800 flex items-center gap-2"
+            >
+              <span class="w-4 h-4 rounded-full bg-stone-100 border border-stone-300 shrink-0"></span>
+              <span>Warm Paper</span>
+            </button>
+            <button
+              type="button"
+              onclick="applyBgPreset('#f8fafc', 'dots')"
+              class="p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 text-left text-xs font-semibold text-slate-800 flex items-center gap-2"
+            >
+              <span class="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 shrink-0"></span>
+              <span>Soft Dot Grid</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div>
+            <label for="bg-color-picker" class="block text-xs font-semibold text-slate-600 mb-1">Custom Color</label>
+            <input
+              id="bg-color-picker"
+              type="color"
+              value="#ffffff"
+              oninput="applyCustomBgColor(this.value)"
+              class="w-full h-10 rounded-xl border border-slate-300 cursor-pointer bg-white p-1"
+            />
+          </div>
+          <div>
+            <label for="bg-pattern-select" class="block text-xs font-semibold text-slate-600 mb-1">Subtle Texture</label>
+            <select
+              id="bg-pattern-select"
+              onchange="applyBgPattern(this.value)"
+              class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:border-blue-600"
+            >
+              <option value="none">None (Solid)</option>
+              <option value="dots">Subtle Dots</option>
+              <option value="grid">Fine Grid</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between gap-2.5">
+        <button
+          type="button"
+          onclick="resetBgPreference()"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200"
+        >
+          Reset Default
+        </button>
+        <button
+          type="button"
+          onclick="closeBgModal()"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inspect Margin Modal -->
+  <div
+    id="margin-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+  >
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Inspect Margin</div>
+          <h3 id="modal-deal-title" class="text-base font-bold text-slate-900 mt-0.5">Deal Calculator</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeMarginModal()"
+          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3.5 text-sm">
+        <div>
+          <label for="modal-comp" class="block text-xs font-semibold text-slate-600 mb-1">Est. Sold Comp ($)</label>
+          <input
+            id="modal-comp"
+            type="number"
+            step="1"
+            oninput="recalcModalMargin()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:border-blue-600"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="modal-buy" class="block text-xs font-semibold text-slate-600 mb-1">Buy Price ($)</label>
+            <input
+              id="modal-buy"
+              type="number"
+              step="1"
+              oninput="recalcModalMargin()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:border-blue-600"
+            />
+          </div>
+          <div>
+            <label for="modal-ship" class="block text-xs font-semibold text-slate-600 mb-1">Shipping / Inbound ($)</label>
+            <input
+              id="modal-ship"
+              type="number"
+              step="0.5"
+              oninput="recalcModalMargin()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:border-blue-600"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-fee" class="block text-xs font-semibold text-slate-600 mb-1">Selling Fee Rate (%)</label>
+          <input
+            id="modal-fee"
+            type="number"
+            step="0.25"
+            oninput="recalcModalMargin()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:border-blue-600"
+          />
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex justify-between text-xs text-slate-600">
+            <span>Estimated Marketplace Fees</span>
+            <span id="modal-fee-out" class="font-semibold text-rose-600">-$0.00</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-1 border-t border-slate-200">
+            <span class="font-bold text-slate-900">Net Profit</span>
+            <span id="modal-profit-out" class="text-lg font-extrabold text-emerald-600">+$0.00</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-500">Net Flip ROI</span>
+            <span id="modal-roi-out" class="font-bold text-blue-600">0.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-toast" class="mt-3 text-xs font-semibold text-emerald-700 hidden"></div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeMarginModal()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200"
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          onclick="pushModalDealToSheet()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
+        >
+          + Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Flippy AI Assistant -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <div
+      id="flippy-drawer"
+      class="hidden mb-3 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+    >
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <div class="text-sm font-bold">Flippy AI</div>
+          <div class="text-[11px] text-blue-300">Klipr Sourcing &amp; Webhook Assistant</div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleFlippy(false)"
+          class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center"
+          aria-label="Close Flippy AI"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="flippy-log" class="p-4 max-h-64 overflow-y-auto space-y-2.5 text-xs sm:text-sm bg-slate-50">
+        <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">
+          Hey! Ask me about calculating net flip ROI after 13.25% fees, deduplicating listing URLs, or connecting your Google Sheet webhook.
+        </div>
+      </div>
+
+      <form onsubmit="handleFlippySubmit(event)" class="p-2.5 border-t border-slate-200 bg-white flex items-center gap-2">
+        <input
+          id="flippy-input"
+          type="text"
+          placeholder="Ask Flippy AI..."
+          class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-300 focus:outline-none focus:border-blue-600"
+        />
+        <button
+          type="submit"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
+        >
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      onclick="toggleFlippy()"
+      class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-lg transition-transform hover:-translate-y-0.5"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+      <span>Ask Flippy AI</span>
+    </button>
+  </div>
+
+  <script>
+    // Optional Google Apps Script webhook URL for live sheet pushes
+    const KLIPR_WEBHOOK_URL = "";
+    const BG_STORAGE_KEY = "quickflipr_bg_pref_v1";
+
+    let currentBgState = {
+      color: "#ffffff",
+      pattern: "none"
+    };
+
+    function getPatternCss(pattern) {
+      if (pattern === "dots") {
+        return {
+          image: "radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px)",
+          size: "20px 20px"
+        };
+      }
+      if (pattern === "grid") {
+        return {
+          image: "linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)",
+          size: "24px 24px"
+        };
+      }
+      return {
+        image: "none",
+        size: "auto"
+      };
+    }
+
+    function applyBgState(state, save = true) {
+      currentBgState = {
+        color: state.color || "#ffffff",
+        pattern: state.pattern || "none"
+      };
+      const pat = getPatternCss(currentBgState.pattern);
+      document.documentElement.style.setProperty("--qf-bg", currentBgState.color);
+      document.documentElement.style.setProperty("--qf-pattern", pat.image);
+      document.documentElement.style.setProperty("--qf-pattern-size", pat.size);
+      document.body.style.backgroundColor = currentBgState.color;
+      document.body.style.backgroundImage = pat.image;
+      document.body.style.backgroundSize = pat.size;
+
+      const picker = document.getElementById("bg-color-picker");
+      const sel = document.getElementById("bg-pattern-select");
+      if (picker && /^#[0-9a-fA-F]{6}$/.test(currentBgState.color)) {
+        picker.value = currentBgState.color;
+      }
+      if (sel) {
+        sel.value = currentBgState.pattern;
+      }
+
+      if (save) {
+        try {
+          localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(currentBgState));
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+    }
+
+    function loadBgPreference() {
+      try {
+        const raw = localStorage.getItem(BG_STORAGE_KEY);
+        if (raw) {
+          applyBgState(JSON.parse(raw), false);
+          return;
+        }
+      } catch (err) {
+        // Fallback to default white
+      }
+      applyBgState({ color: "#ffffff", pattern: "none" }, false);
+    }
+
+    function openBgModal() {
+      const modal = document.getElementById("bg-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeBgModal() {
+      const modal = document.getElementById("bg-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function applyBgPreset(color, pattern) {
+      applyBgState({ color, pattern }, true);
+    }
+
+    function applyCustomBgColor(color) {
+      applyBgState({ color, pattern: currentBgState.pattern }, true);
+    }
+
+    function applyBgPattern(pattern) {
+      applyBgState({ color: currentBgState.color, pattern }, true);
+    }
+
+    function resetBgPreference() {
+      applyBgState({ color: "#ffffff", pattern: "none" }, true);
+    }
+
+    const dealsData = [
+      {
+        id: "sony-rx100",
+        category: "Cameras & Photo",
+        condition: "Pre-Owned • Tested",
+        age: "4m ago",
+        marketplace: "eBay",
+        roiBadge: "+49% ROI",
+        title: "Sony Cyber-shot DSC-RX100 Digital Camera",
+        buyPrice: 145,
+        shipCost: 9.5,
+        shipLabel: "+$9.50 ship",
+        compPrice: 265,
+        feeRate: 13.25,
+        netProfit: 75.39,
+        url: "https://www.ebay.com"
+      },
+      {
+        id: "makita-m18-kit",
+        category: "Tools & Hardware",
+        condition: "Open Box • 2 Batteries",
+        age: "11m ago",
+        marketplace: "Facebook Marketplace",
+        roiBadge: "+71% ROI",
+        title: "Makita 18V LXT Brushless Impact Driver Kit",
+        buyPrice: 85,
+        shipCost: 0,
+        shipLabel: "Free / Local",
+        compPrice: 168,
+        feeRate: 13.25,
+        netProfit: 60.74,
+        url: "https://www.facebook.com/marketplace"
+      },
+      {
+        id: "switch-oled-bundle",
+        category: "Video Games & Consoles",
+        condition: "Like New • Complete",
+        age: "16m ago",
+        marketplace: "OfferUp",
+        roiBadge: "+37% ROI",
+        title: "Nintendo Switch OLED White Bundle + Pro Pad",
+        buyPrice: 175,
+        shipCost: 12,
+        shipLabel: "+$12.00 ship",
+        compPrice: 295,
+        feeRate: 13.25,
+        netProfit: 68.91,
+        url: "https://offerup.com"
+      },
+      {
+        id: "iphone-15-pro-256",
+        category: "Phones & Tech",
+        condition: "Unlocked • 94% Battery",
+        age: "22m ago",
+        marketplace: "eBay",
+        roiBadge: "+18% ROI",
+        title: "Apple iPhone 15 Pro 256GB Natural Titanium",
+        buyPrice: 540,
+        shipCost: 0,
+        shipLabel: "Free / Local",
+        compPrice: 735,
+        feeRate: 13.25,
+        netProfit: 97.61,
+        url: "https://www.ebay.com"
+      },
+      {
+        id: "canon-g7x-ii",
+        category: "Cameras & Photo",
+        condition: "Clean Lens • Charger",
+        age: "29m ago",
+        marketplace: "OfferUp",
+        roiBadge: "+32% ROI",
+        title: "Canon PowerShot G7 X Mark II Compact Camera",
+        buyPrice: 360,
+        shipCost: 11,
+        shipLabel: "+$11.00 ship",
+        compPrice: 565,
+        feeRate: 13.25,
+        netProfit: 119.14,
+        url: "https://offerup.com"
+      },
+      {
+        id: "ps5-disc-console",
+        category: "Video Games & Consoles",
+        condition: "Includes Box & Cables",
+        age: "37m ago",
+        marketplace: "Facebook Marketplace",
+        roiBadge: "+30% ROI",
+        title: "Sony PlayStation 5 Disc Edition Console",
+        buyPrice: 260,
+        shipCost: 0,
+        shipLabel: "Free / Local",
+        compPrice: 390,
+        feeRate: 13.25,
+        netProfit: 78.32,
+        url: "https://www.facebook.com/marketplace"
+      }
+    ];
+
+    let selectedCategory = "ALL";
+    let activeModalDeal = null;
+    let pushedDealIds = new Set();
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      const abs = Math.abs(num).toFixed(2);
+      return num < 0 ? `-$${abs}` : `$${abs}`;
+    }
+
+    // Hero Profit Simulator logic
+    function updateSimulator(buyVal) {
+      const buy = Number(buyVal) || 145;
+      const comp = 265;
+      const inboundShip = 9.5;
+      const feeRate = 0.1325;
+
+      const fees = comp * feeRate;
+      const totalCost = buy + inboundShip;
+      const netProfit = comp - fees - totalCost;
+      const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+      const buyDisp = document.getElementById("sim-buy-display");
+      const feesDisp = document.getElementById("sim-fees");
+      const netDisp = document.getElementById("sim-net");
+      const roiDisp = document.getElementById("sim-roi");
+
+      if (buyDisp) buyDisp.textContent = `$${buy.toFixed(2)}`;
+      if (feesDisp) feesDisp.textContent = `-${formatCurrency(fees)}`;
+      if (netDisp) {
+        netDisp.textContent = `${netProfit >= 0 ? "+" : "-"}${formatCurrency(Math.abs(netProfit))}`;
+        netDisp.className = netProfit >= 0
+          ? "text-xl font-extrabold text-emerald-600"
+          : "text-xl font-extrabold text-rose-600";
+      }
+      if (roiDisp) roiDisp.textContent = `- ROI: ${roi.toFixed(1)}%`;
+    }
+
+    function setSimBuy(val) {
+      const slider = document.getElementById("sim-buy-slider");
+      if (slider) slider.value = val;
+      updateSimulator(val);
+    }
+
+    async function pushSimulatedRow() {
+      const slider = document.getElementById("sim-buy-slider");
+      const statusEl = document.getElementById("sim-sheet-status");
+      const buy = Number(slider ? slider.value : 145);
+      const comp = 265;
+      const inboundShip = 9.5;
+      const net = comp - comp * 0.1325 - buy - inboundShip;
+
+      const payload = {
+        title: "Sony Cyber-shot DSC-RX100",
+        marketplace: "eBay",
+        category: "Cameras & Photo",
+        buyPrice: buy,
+        compPrice: comp,
+        netProfit: Number(net.toFixed(2))
+      };
+
+      if (KLIPR_WEBHOOK_URL) {
+        try {
+          await fetch(KLIPR_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          // Safe fallback to local feedback
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Queued ($${buy} buy • +$${net.toFixed(2)} net)`;
+        statusEl.className = "text-xs font-semibold text-emerald-700";
+      }
+    }
+
+    // Feed rendering & filters
+    function selectCategory(category) {
+      selectedCategory = category;
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        const isActive = btn.getAttribute("data-category") === category;
+        btn.className = isActive
+          ? "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition-colors"
+          : "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition-colors";
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const marketSel = document.getElementById("marketplace-select");
+      const selectedMarket = marketSel ? marketSel.value : "ALL";
+      const grid = document.getElementById("deals-grid");
+      if (!grid) return;
+
+      const filtered = dealsData.filter(item => {
+        const catMatch = selectedCategory === "ALL" || item.category === selectedCategory;
+        const mktMatch = selectedMarket === "ALL" || item.marketplace === selectedMarket;
+        return catMatch && mktMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl border border-slate-200 bg-slate-50 text-center text-sm text-slate-600">
+            No listings match that category and marketplace filter. Try selecting "All Deals".
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(deal => {
+        const isPushed = pushedDealIds.has(deal.id);
+        return `
+          <article class="rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+                  ${escapeHtml(deal.category)}
+                </span>
+                <span>${escapeHtml(deal.age)}</span>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-slate-500">${escapeHtml(deal.condition)}</span>
+                <span class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                  ${escapeHtml(deal.roiBadge)}
+                </span>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between text-xs font-semibold text-slate-600">
+                <span>${escapeHtml(deal.marketplace)}</span>
+              </div>
+
+              <h3 class="mt-2 text-base font-bold text-slate-900 leading-snug">
+                ${escapeHtml(deal.title)}
+              </h3>
+
+              <div class="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                <div>
+                  <div class="text-slate-500">Buy Price</div>
+                  <div class="font-extrabold text-slate-900 mt-0.5">$${deal.buyPrice}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(deal.shipLabel)}</div>
+                </div>
+                <div>
+                  <div class="text-slate-500">Est. Comp</div>
+                  <div class="font-extrabold text-slate-900 mt-0.5">$${deal.compPrice}</div>
+                  <div class="text-[11px] text-slate-500">${deal.feeRate}% fee</div>
+                </div>
+                <div>
+                  <div class="text-slate-500">Net Profit</div>
+                  <div class="font-extrabold text-emerald-600 mt-0.5">+$${deal.netProfit.toFixed(2)}</div>
+                  <div class="text-[11px] text-slate-500">After fees</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                onclick="openMarginModalById('${escapeHtml(deal.id)}')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
+              >
+                Inspect Margin
+              </button>
+              <button
+                type="button"
+                onclick="quickPushDeal('${escapeHtml(deal.id)}')"
+                class="py-2 px-3.5 rounded-xl text-xs font-bold transition-colors ${
+                  isPushed
+                    ? "bg-emerald-600 text-white"
+                    : "bg-blue-600 hover:bg-blue-700 text-white"
+                }"
+              >
+                ${isPushed ? "✓ Sheet" : "+ Sheet"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openMarginModalById(id) {
+      const found = dealsData.find(d => d.id === id) || dealsData[0];
+      openMarginModal(found);
+    }
+
+    function openMarginModal(deal) {
+      if (!deal) return;
+      activeModalDeal = deal;
+      const modal = document.getElementById("margin-modal");
+      const titleEl = document.getElementById("modal-deal-title");
+      const compInput = document.getElementById("modal-comp");
+      const buyInput = document.getElementById("modal-buy");
+      const shipInput = document.getElementById("modal-ship");
+      const feeInput = document.getElementById("modal-fee");
+      const toast = document.getElementById("modal-toast");
+
+      if (titleEl) titleEl.textContent = deal.title;
+      if (compInput) compInput.value = deal.compPrice;
+      if (buyInput) buyInput.value = deal.buyPrice;
+      if (shipInput) shipInput.value = deal.shipCost;
+      if (feeInput) feeInput.value = deal.feeRate;
+      if (toast) {
+        toast.classList.add("hidden");
+        toast.textContent = "";
+      }
+
+      recalcModalMargin();
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeMarginModal() {
+      const modal = document.getElementById("margin-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function recalcModalMargin() {
+      const comp = Number(document.getElementById("modal-comp")?.value) || 0;
+      const buy = Number(document.getElementById("modal-buy")?.value) || 0;
+      const ship = Number(document.getElementById("modal-ship")?.value) || 0;
+      const feePct = Number(document.getElementById("modal-fee")?.value) || 0;
+
+      const feeDollars = comp * (feePct / 100);
+      const totalOut = buy + ship;
+      const net = comp - feeDollars - totalOut;
+      const roi = totalOut > 0 ? (net / totalOut) * 100 : 0;
+
+      const feeOut = document.getElementById("modal-fee-out");
+      const profitOut = document.getElementById("modal-profit-out");
+      const roiOut = document.getElementById("modal-roi-out");
+
+      if (feeOut) feeOut.textContent = `-${formatCurrency(feeDollars)}`;
+      if (profitOut) {
+        profitOut.textContent = `${net >= 0 ? "+" : "-"}${formatCurrency(Math.abs(net))}`;
+        profitOut.className = net >= 0
+          ? "text-lg font-extrabold text-emerald-600"
+          : "text-lg font-extrabold text-rose-600";
+      }
+      if (roiOut) roiOut.textContent = `${roi.toFixed(1)}%`;
+    }
+
+    function pushModalDealToSheet() {
+      if (!activeModalDeal) return;
+      pushedDealIds.add(activeModalDeal.id);
+      const toast = document.getElementById("modal-toast");
+      if (toast) {
+        toast.textContent = `Added "${activeModalDeal.title}" to your Google Sheet queue.`;
+        toast.classList.remove("hidden");
+      }
+      applyFilters();
+    }
+
+    function quickPushDeal(id) {
+      pushedDealIds.add(id);
+      applyFilters();
+    }
+
+    // Monthly / Annual Pricing toggle
+    function setBillingCycle(cycle) {
+      const btnMonthly = document.getElementById("btn-monthly");
+      const btnAnnual = document.getElementById("btn-annual");
+      const proPrice = document.getElementById("pro-price");
+      const proPeriod = document.getElementById("pro-period");
+      const scalePrice = document.getElementById("scale-price");
+      const scalePeriod = document.getElementById("scale-period");
+
+      const isAnnual = cycle === "annual";
+      if (btnMonthly) {
+        btnMonthly.className = !isAnnual
+          ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all"
+          : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+      }
+      if (btnAnnual) {
+        btnAnnual.className = isAnnual
+          ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all"
+          : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+      }
+
+      if (proPrice) proPrice.textContent = isAnnual ? "$15" : "$19";
+      if (proPeriod) proPeriod.textContent = isAnnual ? "/ month (billed annually)" : "/ month";
+      if (scalePrice) scalePrice.textContent = isAnnual ? "$39" : "$49";
+      if (scalePeriod) scalePeriod.textContent = isAnnual ? "/ month (billed annually)" : "/ month";
+    }
+
+    // Flippy AI Assistant
+    function toggleFlippy(forceOpen) {
+      const drawer = document.getElementById("flippy-drawer");
+      if (!drawer) return;
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !shouldOpen);
+    }
+
+    function appendFlippyMsg(sender, text) {
+      const log = document.getElementById("flippy-log");
+      if (!log) return;
+      const div = document.createElement("div");
+      div.className = sender === "user"
+        ? "p-2.5 rounded-xl bg-blue-600 text-white ml-8 text-xs sm:text-sm"
+        : "p-3 rounded-xl bg-white border border-slate-200 text-slate-700 mr-4 text-xs sm:text-sm";
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function getFlippyReply(prompt) {
+      const q = prompt.toLowerCase();
+      if (q.includes("background") || q.includes("color") || q.includes("theme") || q.includes("style")) {
+        return "You can customize QuickFlipr's background anytime using the BG Style button in the top bar—pick a preset, choose a custom color, add subtle dots or grid lines, or reset to clean white.";
+      }
+      if (q.includes("fee") || q.includes("margin") || q.includes("roi")) {
+        return "QuickFlipr by Klipr defaults to a 13.25% selling fee against estimated sold comps, then subtracts buy price and inbound/outbound shipping so you see true net profit and ROI.";
+      }
+      if (q.includes("sheet") || q.includes("webhook") || q.includes("dupe")) {
+        return "URL-hash deduplication skips listings already logged so your Google Sheet stays clean. Paste your Apps Script Web App URL into KLIPR_WEBHOOK_URL to send rows live.";
+      }
+      if (q.includes("pro") || q.includes("scale") || q.includes("starter") || q.includes("price")) {
+        return "Starter is $0/forever, Pro Flipper is $19/mo ($15/mo annual), and Scale is $49/mo ($39/mo annual)—all with URL deduplication and Google Sheets support.";
+      }
+      return "QuickFlipr is built by Klipr. I can help you check deal margins, customize your background, filter categories across eBay, Facebook Marketplace, and OfferUp, or wire up your Google Sheets webhook.";
+    }
+
+    function openFlippyWithPrompt(prompt) {
+      toggleFlippy(true);
+      appendFlippyMsg("user", prompt);
+      appendFlippyMsg("bot", getFlippyReply(prompt));
+    }
+
+    function handleFlippySubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("flippy-input");
+      const val = input ? input.value.trim() : "";
+      if (!val) return;
+      if (input) input.value = "";
+      appendFlippyMsg("user", val);
+      appendFlippyMsg("bot", getFlippyReply(val));
+    }
+
+    function initFadeSections() {
+      const sections = document.querySelectorAll(".fade-section");
+      if (!("IntersectionObserver" in window)) {
+        sections.forEach(s => s.classList.add("is-visible"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      sections.forEach(s => obs.observe(s));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadBgPreference();
+      const slider = document.getElementById("sim-buy-slider");
+      if (slider) {
+        slider.addEventListener("input", e => updateSimulator(e.target.value));
+      }
+      updateSimulator(145);
+      applyFilters();
+      initFadeSections();
+    });
+  </script>
+</body>
+</html>
