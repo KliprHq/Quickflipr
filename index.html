@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuickFlipr by Klipr — Live Multi-Marketplace Deal Radar</title>
+  <meta name="description" content="Scan underpriced flips across eBay, Facebook Marketplace, and OfferUp in real time. Instant net profit math after 13.25% fees, URL deduplication, and one-click Google Sheets sync." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QuickFlipr by Klipr — Live Multi-Marketplace Deal Radar" />
+  <meta property="og:description" content="Catch underpriced flips across eBay, Facebook Marketplace & OfferUp with instant net ROI math and Google Sheets sync." />
+  <meta property="og:image" content="https://placehold.co/1200x630/0f172a/ffffff?text=QuickFlipr+by+Klipr+%E2%80%94+Live+Deal+Radar" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuickFlipr by Klipr — Live Multi-Marketplace Deal Radar" />
+  <meta name="twitter:description" content="Instant flip net profit calculator & multi-marketplace deal radar for eBay, FB Marketplace, and OfferUp." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,10 +123,10 @@
           Margin Calc
         </button>
         <a
-          href="#pricing"
+          href="#early-access"
           class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm whitespace-nowrap"
         >
-          Start Free
+          Get Access
         </a>
       </div>
     </div>
@@ -194,7 +202,15 @@
               <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-blue-600">
                 Cameras &amp; Photo • eBay BIN
               </div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 truncate">Sony Cyber-shot DSC-RX100</div>
+              <a
+                href="https://www.ebay.com/sch/i.html?_nkw=Sony+Cyber-shot+DSC-RX100&LH_BIN=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-slate-900 hover:text-blue-600 mt-0.5 truncate transition-colors"
+              >
+                <span class="truncate">Sony Cyber-shot DSC-RX100</span>
+                <span class="text-blue-600 shrink-0" aria-hidden="true">↗</span>
+              </a>
             </div>
             <div class="text-right shrink-0">
               <div class="text-[10px] sm:text-[11px] text-slate-500">Est. Sold Comp</div>
@@ -286,7 +302,7 @@
             Fresh Underpriced Listings
           </h2>
           <p class="mt-1 sm:mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
-            Filter across high-velocity resale categories or marketplaces. Click Inspect Margin on any listing to adjust fees, shipping, and buy price in real time.
+            Filter across high-velocity resale categories or marketplaces. Click any sample link to check live comps or Inspect Margin to adjust fees and buy price.
           </p>
         </div>
 
@@ -456,7 +472,7 @@
           </div>
           <button
             type="button"
-            onclick="openFlippyWithPrompt('How do I set up the Starter plan and Google Sheets webhook?')"
+            onclick="openEarlyAccessWithPlan('Starter')"
             class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
           >
             Get Started Free
@@ -486,7 +502,7 @@
           </div>
           <button
             type="button"
-            onclick="openFlippyWithPrompt('Tell me more about starting a 7-Day Pro Flipper trial.')"
+            onclick="openEarlyAccessWithPlan('Pro Flipper')"
             class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
             Start 7-Day Pro Trial
@@ -514,11 +530,73 @@
           </div>
           <button
             type="button"
-            onclick="openFlippyWithPrompt('Connect me with setup help for the Scale team plan and custom webhooks.')"
+            onclick="openEarlyAccessWithPlan('Scale')"
             class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
           >
-            Talk to Setup Team
+            Request Scale Access
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early Access & Launch Alert Capture (Netlify Forms + Webhook Ready) -->
+  <section id="early-access" class="py-12 sm:py-16 border-b border-slate-100 bg-gradient-to-b from-blue-50/60 to-white fade-section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-lg">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold mb-2">
+              Early Access • Free Starter Tier
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+              Get early access &amp; instant deal drop alerts
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600">
+              Drop your email to reserve your free Starter workspace, lock in early Pro launch perks, and receive the Google Sheets webhook template.
+            </p>
+          </div>
+
+          <form
+            id="early-access-form"
+            name="quickflipr-early-access"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onsubmit="handleEarlyAccessSubmit(event)"
+            class="w-full md:w-auto md:min-w-[340px] space-y-2.5"
+          >
+            <input type="hidden" name="form-name" value="quickflipr-early-access" />
+            <input type="hidden" id="ea-ref-source" name="ref_source" value="direct" />
+            <input type="hidden" id="ea-selected-plan" name="selected_plan" value="Starter" />
+            <p class="hidden">
+              <label>Don’t fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="ea-email-input"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-sm border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600"
+              />
+              <button
+                type="submit"
+                id="ea-submit-btn"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-xs shrink-0"
+              >
+                Get Early Access
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>No spam. Unsubscribe anytime.</span>
+              <span id="ea-plan-tag" class="font-semibold text-blue-600">Plan: Starter ($0)</span>
+            </div>
+            <div id="ea-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2"></div>
+          </form>
         </div>
       </div>
     </div>
@@ -537,6 +615,7 @@
         <a href="#live-feed" class="hover:text-blue-600 transition-colors">Live Feed</a>
         <a href="#workflow" class="hover:text-blue-600 transition-colors">Workflow</a>
         <a href="#pricing" class="hover:text-blue-600 transition-colors">Pricing</a>
+        <a href="#early-access" class="hover:text-blue-600 transition-colors">Early Access</a>
         <button
           type="button"
           onclick="openBgModal()"
@@ -745,21 +824,32 @@
 
       <div id="modal-toast" class="mt-3 text-xs font-semibold text-emerald-700 hidden"></div>
 
-      <div class="mt-5 flex items-center justify-end gap-2.5">
-        <button
-          type="button"
-          onclick="closeMarginModal()"
-          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200"
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+        <a
+          id="modal-listing-link"
+          href="https://www.ebay.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
         >
-          Close
-        </button>
-        <button
-          type="button"
-          onclick="pushModalDealToSheet()"
-          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
-        >
-          + Sheet
-        </button>
+          View Sample Link ↗
+        </a>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            type="button"
+            onclick="closeMarginModal()"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            onclick="pushModalDealToSheet()"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700"
+          >
+            + Sheet
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -938,7 +1028,7 @@
         compPrice: 265,
         feeRate: 13.25,
         netProfit: 75.39,
-        url: "https://www.ebay.com"
+        url: "https://www.ebay.com/sch/i.html?_nkw=Sony+Cyber-shot+DSC-RX100&LH_BIN=1"
       },
       {
         id: "makita-m18-kit",
@@ -954,7 +1044,7 @@
         compPrice: 168,
         feeRate: 13.25,
         netProfit: 60.74,
-        url: "https://www.facebook.com/marketplace"
+        url: "https://www.facebook.com/marketplace/search/?query=Makita%2018V%20Brushless%20Impact%20Driver%20Kit"
       },
       {
         id: "switch-oled-bundle",
@@ -970,7 +1060,7 @@
         compPrice: 295,
         feeRate: 13.25,
         netProfit: 68.91,
-        url: "https://offerup.com"
+        url: "https://offerup.com/search?q=Nintendo+Switch+OLED+Bundle"
       },
       {
         id: "iphone-15-pro-256",
@@ -986,7 +1076,7 @@
         compPrice: 735,
         feeRate: 13.25,
         netProfit: 97.61,
-        url: "https://www.ebay.com"
+        url: "https://www.ebay.com/sch/i.html?_nkw=Apple+iPhone+15+Pro+256GB+Natural+Titanium&LH_BIN=1"
       },
       {
         id: "canon-g7x-ii",
@@ -1002,7 +1092,7 @@
         compPrice: 565,
         feeRate: 13.25,
         netProfit: 119.14,
-        url: "https://offerup.com"
+        url: "https://offerup.com/search?q=Canon+PowerShot+G7+X+Mark+II"
       },
       {
         id: "ps5-disc-console",
@@ -1018,7 +1108,7 @@
         compPrice: 390,
         feeRate: 13.25,
         netProfit: 78.32,
-        url: "https://www.facebook.com/marketplace"
+        url: "https://www.facebook.com/marketplace/search/?query=PlayStation%205%20Disc%20Edition"
       }
     ];
 
@@ -1162,10 +1252,26 @@
 
               <div class="mt-2 flex items-center justify-between text-xs font-semibold text-slate-600">
                 <span>${escapeHtml(deal.marketplace)}</span>
+                <a
+                  href="${escapeHtml(deal.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 font-semibold transition-colors"
+                >
+                  <span>Sample Link</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
 
               <h3 class="mt-2 text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                ${escapeHtml(deal.title)}
+                <a
+                  href="${escapeHtml(deal.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-blue-600 transition-colors"
+                >
+                  ${escapeHtml(deal.title)}
+                </a>
               </h3>
 
               <div class="mt-3.5 grid grid-cols-3 gap-1.5 sm:gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
@@ -1195,6 +1301,15 @@
               >
                 Inspect Margin
               </button>
+              <a
+                href="${escapeHtml(deal.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors shrink-0"
+                title="Open sample marketplace search"
+              >
+                Link ↗
+              </a>
               <button
                 type="button"
                 onclick="quickPushDeal('${escapeHtml(deal.id)}')"
@@ -1226,6 +1341,7 @@
       const buyInput = document.getElementById("modal-buy");
       const shipInput = document.getElementById("modal-ship");
       const feeInput = document.getElementById("modal-fee");
+      const linkEl = document.getElementById("modal-listing-link");
       const toast = document.getElementById("modal-toast");
 
       if (titleEl) titleEl.textContent = deal.title;
@@ -1233,6 +1349,7 @@
       if (buyInput) buyInput.value = deal.buyPrice;
       if (shipInput) shipInput.value = deal.shipCost;
       if (feeInput) feeInput.value = deal.feeRate;
+      if (linkEl) linkEl.href = deal.url || "https://www.ebay.com";
       if (toast) {
         toast.classList.add("hidden");
         toast.textContent = "";
@@ -1392,8 +1509,104 @@
       sections.forEach(s => obs.observe(s));
     }
 
+    function initReferralAttribution() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get("ref") || params.get("utm_source") || "direct";
+        const refInput = document.getElementById("ea-ref-source");
+        if (refInput) refInput.value = ref;
+      } catch (err) {
+        // Ignore URL parsing issues
+      }
+    }
+
+    function openEarlyAccessWithPlan(planName) {
+      const planInput = document.getElementById("ea-selected-plan");
+      const planTag = document.getElementById("ea-plan-tag");
+      const emailInput = document.getElementById("ea-email-input");
+      const section = document.getElementById("early-access");
+
+      if (planInput) planInput.value = planName;
+      if (planTag) {
+        const labelMap = {
+          Starter: "Plan: Starter ($0)",
+          "Pro Flipper": "Plan: Pro Flipper (7-Day Trial)",
+          Scale: "Plan: Scale Team"
+        };
+        planTag.textContent = labelMap[planName] || `Plan: ${planName}`;
+      }
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      setTimeout(() => {
+        if (emailInput) emailInput.focus();
+      }, 350);
+    }
+
+    async function handleEarlyAccessSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const emailInput = document.getElementById("ea-email-input");
+      const refInput = document.getElementById("ea-ref-source");
+      const planInput = document.getElementById("ea-selected-plan");
+      const feedback = document.getElementById("ea-feedback");
+      const submitBtn = document.getElementById("ea-submit-btn");
+
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email) return;
+
+      const refSource = refInput ? refInput.value : "direct";
+      const selectedPlan = planInput ? planInput.value : "Starter";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving...";
+      }
+
+      try {
+        const formData = new FormData(form);
+        await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString()
+        });
+      } catch (err) {
+        // Fallback smoothly when opened locally or on GitHub Pages
+      }
+
+      if (KLIPR_WEBHOOK_URL) {
+        try {
+          await fetch(KLIPR_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: "early_access",
+              email,
+              plan: selectedPlan,
+              ref: refSource,
+              timestamp: new Date().toISOString()
+            })
+          });
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
+      if (emailInput) emailInput.value = "";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Get Early Access";
+      }
+      if (feedback) {
+        feedback.textContent = `You're on the list (${email}) for ${selectedPlan}! We'll send your QuickFlipr invite & Sheet template shortly.`;
+        feedback.classList.remove("hidden");
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       loadBgPreference();
+      initReferralAttribution();
       const slider = document.getElementById("sim-buy-slider");
       if (slider) {
         slider.addEventListener("input", e => updateSimulator(e.target.value));
